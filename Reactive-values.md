@@ -1,0 +1,1 @@
+Reactive values are the basic building block for state when you use Destiny UI. These will offer you two-way data binding and thus ensure that your UI is always in sync with your application state.
