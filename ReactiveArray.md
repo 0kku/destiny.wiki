@@ -1,3 +1,5 @@
 `ReactiveArray`s are useful for storing lists of associated data. These arrays can be mutated the same way normal arrays can be with methods like `splice`, `reverse`, and `push`. Indexed access is not available, and you should use the `.get(index)` and `.set(index, value)` methods instead. You can also create new `ReadonlyReactiveArray`s from existing ones the same you would with normal arrays using methods like `filter`, `slice`, and `map`. Finally, you can observe a `ReactiveArray`'s state using familiar methods like `includes`, `every`, and `reduce`, which work similar to the equivalents in normal arrays, except that they return `ReadonlyReactivePrimitives` which update as the source array updates. 
 
-[← Previous: `ReactivePrimitive`](https://github.com/0kku/destiny/wiki/ReactivePrimitive) | [Next: `reactiveObject()` →](https://github.com/0kku/destiny/wiki/reactiveObject())
+***
+
+[← Previous: §1.1 `ReactivePrimitive`](https://github.com/0kku/destiny/wiki/ReactivePrimitive) | [Next: §1.3 `reactiveObject()` →](https://github.com/0kku/destiny/wiki/reactiveObject())
