@@ -12,3 +12,15 @@ b.value *= 3; // 39
 
 console.log(c.value); // 82
 ```
+
+## Computed strings
+
+The `computed` method has a second overload that allows it to be used for templating computed strings:
+
+```ts
+const foo = reactive("foo");
+const bar = reactive("bar");
+const str = computed`${foo}${bar}`;
+
+console.log(str); // "foobar"
+```
