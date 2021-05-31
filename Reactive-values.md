@@ -8,4 +8,6 @@ In this section:
 4. [`reactive()`](https://github.com/0kku/destiny/wiki/reactive())
 5. [`computed()`](https://github.com/0kku/destiny/wiki/computed())
 
-[← Back to index](https://github.com/0kku/destiny/wiki/) | [Next: `ReactivePrimitive` →](https://github.com/0kku/destiny/wiki/ReactivePrimitive)
+***
+
+[← Back to index](https://github.com/0kku/destiny/wiki/) | [Next: §1.1 `ReactivePrimitive` →](https://github.com/0kku/destiny/wiki/ReactivePrimitive)
