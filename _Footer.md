@@ -1,1 +1,1 @@
-[Next: `ReactivePrimitive` →](https://github.com/0kku/destiny/wiki/ReactivePrimitive)
+***
