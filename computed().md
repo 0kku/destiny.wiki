@@ -24,3 +24,7 @@ const str = computed`${foo}${bar}`;
 
 console.log(str); // "foobar"
 ```
+
+***
+
+[← Previous: §1.4 `reactive()`](https://github.com/0kku/destiny/wiki/reactive()) | [Next: §2 Templating →](https://github.com/0kku/destiny/wiki/Templating)
