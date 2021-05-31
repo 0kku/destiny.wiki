@@ -89,3 +89,5 @@ foo.bind(console.log); // logs 42
 
 foo.update(); // logs 42 again
 ```
+
+[← Previous: Reactivity](https://github.com/0kku/destiny/wiki/Reactive-values) | [Next: `ReactiveArray` →](https://github.com/0kku/destiny/wiki/ReactiveArray)
