@@ -9,10 +9,9 @@
 2. [Templating](https://github.com/0kku/destiny/wiki/Templating)
     1. [Props vs. attributes (`prop:`)](https://github.com/0kku/destiny/wiki/Props-vs.-attributes-(prop:))
     2. [Adding event listeners (`on:`)](https://github.com/0kku/destiny/wiki/Adding-event-listeners-(on:))
-    3. [Calling methods on elements (`call:`)](https://github.com/0kku/destiny/wiki/Calling-methods-on-elements-(call:))
-    4. [Getting a reference to an element (`Ref`)](https://github.com/0kku/destiny/wiki/Getting-a-reference-to-an-element-(Ref))
-    5. Using state in templates [to be written]
-    6. Animating elements (`destiny:in`, `destiny:out`) [to be written]
+    3. [Getting a reference to an element (`Ref`)](https://github.com/0kku/destiny/wiki/Getting-a-reference-to-an-element-(Ref))
+    4. Using state in templates [to be written]
+    5. Animating elements (`destiny:mount`, `destiny:unmount`) [to be written]
 3. [Components](https://github.com/0kku/destiny/wiki/Components)
     1. [Usage in templates](https://github.com/0kku/destiny/wiki/Components#usage-in-templates)
     2. Managing state [to be written]
