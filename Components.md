@@ -7,6 +7,8 @@ It's recommended that state associated to the component uses ES `#private` field
 Example:
 
 ```ts
+import { Component, reactive, xml } from "destiny-ui";
+
 export class VisitorDemo extends Component {
   #who = reactive("visitor");
   #count = reactive(0);
@@ -20,7 +22,7 @@ export class VisitorDemo extends Component {
 
   template = xml`
     <label>
-      What's your name? <input type="text" value="${this.#who}" />
+      What's your name? <input type="text" value=${this.#who} />
     </label>
     <p>
       Hello, ${this.#who}! You arrived ${this.#count} seconds ago.
@@ -34,6 +36,7 @@ export class VisitorDemo extends Component {
 You can substitute the element name with a slotted raw Component class in templates to use them without registering explicitly them: 
 
 ```ts
+import { html } from "destiny-ui";
 import { VisitorDemo } from "./VisitorDemo.js";
 
 document.body.append(html`
@@ -52,6 +55,7 @@ You can also register components manually. This is similar to the native [custom
 Example: 
 
 ```ts
+import { html } from "destiny-ui";
 import { VisitorDemo } from "./VisitorDemo.js";
 
 register(VisitorDemo);
@@ -65,22 +69,35 @@ document.body.append(html`
 
 # Styling components
 
-You can style your components simply by inserting a `<style>` element into your template. The framework makes use of the [Shadow Root](https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot), which means that CSS is always scoped to the component. You can use reactive items inside your style tags just like you can inside your other elements, which allows you to have your styles react to your application state.
+You can style your components using the `css` template tag and assigning it to a `static` property on the component called `styles`. Additionally, you can use the `Component.prototype.attachCSSProperties()` method to attach any CSS properties to any `ReadonlyReactivePrimitive<string>` value. If you want to attach it to a non-string value, you can easily use [`computed()`](https://github.com/0kku/destiny/wiki/computed()) to compute a string out of the state you have. When combined with custom CSS properties, this can create powerful, yet well performing style update routines that are fast enough to perform complex high frequency updates like animations.
+
+The framework makes use of the [Shadow Root](https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot), which means that CSS is always scoped to the component. The framework defaults to using [Constructable Stylesheets](https://developers.google.com/web/updates/2019/02/constructable-stylesheets) in supported browsers but falls back to using `<style>` elements for unsupported ones, which can have a negative impact on style update performance in those browsers. 
 
 Example:
 
 ```ts
+import { Component, reactive, html, css } from "destiny-ui";
+
 class Foo extends Component {
   #color = reactive("pink");
 
+  connectedCallback () {
+    this.attachCSSProperties({
+      color: this.#color,
+    });
+  }
+
+  static styles = css`
+    h1 {
+      font-size: 2em;
+    }
+  `;
+
   template = html`
     <style>
-      h1 {
-        color: ${this.#color};
-      }
     </style>
     <h1> Hello, World! </h1>
-    What color would you like the title to be? <input type="text" prop:value="${this.#color}" />
+    What color would you like the title to be? <input type="text" prop:value=${this.#color} />
   `;
 }
 ```
