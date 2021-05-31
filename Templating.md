@@ -10,7 +10,7 @@ const template = html`
 
 The core principle of the templating system is to lean heavily on the concepts provided by the platform and adding consistent syntax sugar — even when that principle in some cases results in unfortunate DX. In return, this should allow you to leverage your pre-acquired knowledge of the DOM and allows the library to be as fast as it is.
 
-You can use variables in both attribute value positions and in text content. Note that quotes are not allowed around slotted attribute values. Content text is inserted as a text node, meaning that you don't have to explicitly sanitize user input strings. If you pass in a reactive value in a slot, the DOM will automatically be kept up to date as the value changes. Additionally, if you pass reactive vales to the value property of an input field, said reactive value will receive automatic updates from user input events.
+You can use variables in both attribute value positions and in text content. Note that quotes are not allowed around slotted attribute values. Content text is inserted as a text node, meaning that you don't have to explicitly sanitize user input strings. If you pass in a reactive value in a slot, the DOM will automatically be kept up to date as the value changes. Additionally, if you pass reactive values to the value property of an input field, said reactive value will receive automatic updates from user input events.
 
 ```ts
 const foo = "foo";
