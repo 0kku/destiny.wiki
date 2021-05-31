@@ -1,1 +1,1 @@
-The `reactiveObject` method takes in an object and recursively converts each of its keys' values into reactive ones using the `reactive()` method.
+The `reactiveObject()` method takes in an object and recursively converts each of its keys' values into reactive ones using the [`reactive()`](https://github.com/0kku/destiny/wiki/reactive()) method.
