@@ -1,4 +1,4 @@
-You can create templates using the `html` and `xml` [template tags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates_and_escape_sequences). These are aliases for each other. HTML parsing is no longer supported due to inferior performance and quirky parser rules — the parser uses the stricter XML/XHTML syntax to parse your templates.
+You can create templates using the `html` and `xml` [template tags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates_and_escape_sequences). These are aliases for each other. [HTML parsing is not supported due to inferior performance and quirky parser rules](https://github.com/0kku/destiny/wiki/XHTML-vs.-HTML5#why-no-html-parsing-support) — the library uses the browser's built-in [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser) with the `xhtml+xml` MIME type to parse your templates. See [notes on XHTML vs. HTML](https://github.com/0kku/destiny/wiki/XHTML-vs.-HTML5) for more details on using XHTML syntax.
 
 Here's a basic example:
 
