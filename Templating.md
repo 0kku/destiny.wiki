@@ -1,4 +1,4 @@
-You can create templates using the `html` and `xml` [template tags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates_and_escape_sequences). These are aliases for each other. [HTML parsing is not supported due to inferior performance and quirky parser rules](https://github.com/0kku/destiny/wiki/XHTML-vs.-HTML5#why-no-html-parsing-support) — the library uses the browser's built-in [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser) with the `xhtml+xml` MIME type to parse your templates. See [notes on XHTML vs. HTML](https://github.com/0kku/destiny/wiki/XHTML-vs.-HTML5) for more details on using XHTML syntax.
+You can create templates using the `html` and `xml` [template tags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates_and_escape_sequences). These are aliases for each other. They both use [XHTML syntax](https://github.com/0kku/destiny/wiki/Templating/#notes-on-using-xhtml) for parsing. 
 
 Here's a basic example:
 
@@ -28,7 +28,7 @@ Note that partially applied attribute values are not allowed:
 ```ts
 // BAD!
 
-const foo = "foo";
+const foo = reactive("foo");
 const template = html`
   <div class="${foo} bar" />
 `;
@@ -39,8 +39,63 @@ Instead, [compute](https://github.com/0kku/destiny/wiki/computed()) a new reacti
 ```ts
 // GOOD
 
-const foo = "foo";
+const foo = reactive("foo");
 const template = html`
   <div class=${computed`${foo} bar`} />
 `;
+```
+
+# Notes on using XHTML
+
+The library uses the browser's built-in [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser) with the `xhtml+xml` MIME type to parse your templates. [HTML parsing (also known as HTML5 syntax) is not supported due to inferior performance and quirky parser rules](https://github.com/0kku/destiny/wiki/XHTML-vs.-HTML5#why-no-html-parsing-support).
+
+## Using boolean attributes
+
+"Boolean attributes" are not allowed, and every attribute needs an actual value. Example: 
+```html
+<!-- XHTML, GOOD -->
+<div hidden="hidden" />
+
+<!-- HTML5, bad -->
+<div hidden></div>
+```
+
+## Void elements
+
+You need to close void elements like `<br>`, `<hr>`, `<input>`. They can of course be self-closing, like every element in XML can be. Example:
+```html
+<!-- XHTML, GOOD -->
+<br />
+
+<!-- HTML5, bad -->
+<br>
+```
+
+## Optionally closed elements
+
+- You need to explicitly close optionally closed elements, like `<p>` and `<li>`. This also makes your code more legible to people who're not familiar with HTML's special parsing rules. Example: 
+```html
+<!-- XHTML, GOOD -->
+<ul>
+  <li> Item 1 </li>
+  <li> Item 2 </li>
+</ul>
+
+<!-- HTML5, bad -->
+<ul>
+  <li> Item 1
+  <li> Item 2
+</ul>
+```
+
+## Attribute value syntax
+
+Quotes around your attribute values are not optional. Example: 
+
+```html
+<!-- XHTML, GOOD -->
+<div class="foo" />
+
+<!-- HTML5, bad -->
+<div class=foo></div>
 ```
