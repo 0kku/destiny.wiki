@@ -10,7 +10,7 @@
     1. [Props vs. attributes (`prop:`)](https://github.com/0kku/destiny/wiki/Props-vs.-attributes-(prop:))
     2. [Adding event listeners (`on:`)](https://github.com/0kku/destiny/wiki/Adding-event-listeners-(on:))
     3. [Getting a reference to an element (`Ref`)](https://github.com/0kku/destiny/wiki/Getting-a-reference-to-an-element-(Ref))
-    4. Using state in templates [to be written]
+    4. [Using state in templates](https://github.com/0kku/destiny/wiki/Using-state-in-templates)
     5. Animating elements (`destiny:mount`, `destiny:unmount`) [to be written]
 3. [Components](https://github.com/0kku/destiny/wiki/Components)
     1. [Usage in templates](https://github.com/0kku/destiny/wiki/Components#usage-in-templates)
