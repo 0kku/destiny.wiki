@@ -2,7 +2,7 @@ By default, the things you pass into the template are attributes, much like in r
 
 ```ts
 // !! BAD !!
-const foo = xml`
+const foo = html`
   <input type="checkbox" checked=${false} />
 `;
 ```
@@ -19,7 +19,7 @@ Instead, you must use the equivalent JS property of the element to assign it usi
 
 ```ts
 // GOOD
-const foo = xml`
+const foo = html`
   <input type="checkbox" prop:checked=${false} />
 `;
 ```
