@@ -3,7 +3,7 @@
 Example usage:
 
 ```html
-<button on:click=${() => alert("Hi!")}>Click me!</button>
+<button on:click=${event => console.log("Event details: ", event)}>Click me!</button>
 
 <container-block on:scroll=${[scrollHandler, {passive: true}]} />
 ```
