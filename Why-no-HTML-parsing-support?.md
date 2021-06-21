@@ -1,0 +1,6 @@
+- HTML's parsing is sloppy, which causes a few problems:
+    - There are no errors in HTML — everything fails silently, and HTML will instead try to guess what you meant, which can make it very difficult to debug.
+    - Special elements like `table`, `tr`, `td`, `th`, `select`, `option`, `picture`, `video`, etc. cannot be templated at all, because the parser will try to make "corrections" to the partially complete DOM.
+- HTML is case-insensitive. This makes it impossible to express JS properties as attributes, for example.
+- HTML is _slow_. According to my tests, I've seen about 1600-2500% parsing speed improvements from using XHTML instead. 
+- XHTML, unlike HTML, supports self-closing tags, which is a significant ergonomics improvement when dealing with custom elements that very often don't have content and can have long names.
