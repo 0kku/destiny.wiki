@@ -31,3 +31,15 @@ const foo = document.createElement("input");
 foo.setAttribute("type", "checkbox");
 foo.checked = false; // The checkbox is unchecked, as you'd expect
 ```
+
+***
+
+Attributes on `HTMLElement`s typically have a similarly named associated JS property. You can refer to [MDN for documentation on built-in attributes and properties](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement). Note that all native properties are available, even dangerous ones like `innerHTML`, and the value is assigned unprocessed. In other words, exercise the same level of caution you normally would when assigning to potentially dangerous attributes, and avoid using `innerHTML`. To avoid XSS vulnerabilities, user input should always be inserted as text using means provided by the library: 
+```js
+const userInput = reactive("");
+const template = html`
+  <input type="text" value=${userInput} />
+  <!-- slotted (reactive) strings like these are safely escaped: -->
+  Preview: ${userInput}
+`;
+```
