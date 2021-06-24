@@ -35,10 +35,17 @@ const template = html`
   <!-- one-way data binding -->
   <input type="number" prop:valueAsNumber=${state.readonly} />
 
-  <!-- no data binding -->
+  <!-- no data binding, pass as value -->
   <input type="number" prop:valueAsNumber=${state.value} />
+
+  <!-- no data binding, pass as reactive -->
+  <custom-number-input prop:valueAsNumber=${value.pass} />
+
+  <!-- no data binding, pass as readonly reactive -->
+  <custom-number-input prop:valueAsNumber=${value.readonly.pass} />
 `;
 ```
+When you pass a reactive value as-is to a property or attribute, it will be bound to it, and it will receive its contained value. In other words, the first example above will set the `valueAsNumber` property on the input element to the current numeric value held by the `state` ReactiveValue. To pass the ReactiveValue to an element as-is, without any binding, you can use the `pass` property on `ReadonlyReactiveValue`. This can be useful if the component expects a reactive value as a property.
 
 ## Computing concatenated strings
 
