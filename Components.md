@@ -94,8 +94,6 @@ class Foo extends Component {
   `;
 
   template = html`
-    <style>
-    </style>
     <h1> Hello, World! </h1>
     What color would you like the title to be? <input type="text" prop:value=${this.#color} />
   `;
